@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Byte a Byte — Layout B: metáfora da catraca</title>
+<style>html,body{margin:0;background:#0f172a}#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Arial,sans-serif;color:#f8fafc;background:linear-gradient(180deg,#172554 0 72%,#1e293b 72%)}
+#floor{position:absolute;left:0;top:778px;width:1920px;height:302px;background:repeating-linear-gradient(90deg,#243044 0 158px,#1b2638 158px 160px)}
+#sign{position:absolute;left:690px;top:70px;width:540px;padding:28px 0;text-align:center;background:#f59e0b;color:#111827;border-radius:22px;font-size:58px;font-weight:900;box-shadow:0 18px 50px #0008}
+#sign small{display:block;font-size:28px;font-weight:700}
+#person{position:absolute;top:430px;width:230px;text-align:center}
+#head{width:120px;height:120px;margin:auto;border-radius:50%;background:#fbbf24;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900;color:#111827}
+#body{width:150px;height:190px;margin:8px auto 0;border-radius:70px 70px 24px 24px;background:#3b82f6}
+#plabel{font-size:34px;font-weight:800;margin-top:14px}
+.post{position:absolute;top:390px;width:54px;height:430px;background:#cbd5e1;border-radius:20px}
+#arm{position:absolute;left:1010px;top:500px;width:350px;height:34px;background:repeating-linear-gradient(45deg,#ef4444 0 54px,#f8fafc 54px 108px);border-radius:17px;transform-origin:0 50%}
+.door{position:absolute;top:300px;width:390px;height:520px;border-radius:28px 28px 0 0;text-align:center;padding-top:36px;font-size:76px;font-weight:900}
+#sim{left:1390px;background:#14532d;border:6px solid #22c55e}#nao{left:90px;background:#1f2937;border:6px dashed #64748b;color:#94a3b8}
+.door small{display:block;font-size:32px;margin-top:16px}
+#caption{position:absolute;left:0;bottom:34px;width:100%;text-align:center;font-size:40px;font-weight:800;text-shadow:0 3px 12px #000}</style></head>
+<body><div id="stage"><div id="floor"></div>
+<div id="nao" class="door">NÃO<small>menor de idade</small></div>
+<div id="sim" class="door">SIM<small>maior de idade</small></div>
+<div id="sign">idade ≥ 18?<small>maior ou igual inclui o dezoito</small></div>
+<div class="post" style="left:980px"></div><div id="arm"></div>
+<div id="person"><div id="head">18</div><div id="body"></div><div id="plabel">idade = 18</div></div>
+<div id="caption">A catraca só abre para quem passa na pergunta.</div></div>
+<script>
+const clamp=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>{x=clamp((t-a)/(b-a));return 1-(1-x)**3};
+function render(t){
+ person.style.left=(120+560*seg(t,.1,1.2)+470*seg(t,4.1,5.6))+'px';
+ person.style.opacity=seg(t,.1,.5);
+ sign.style.opacity=seg(t,1.2,1.8);sign.style.transform=`translateY(${-30*(1-seg(t,1.2,1.8))}px)`;
+ sim.style.opacity=.25+.75*seg(t,2.6,3.3);nao.style.opacity=.25+.35*seg(t,3.2,3.9);
+ arm.style.transform=`rotate(${-72*seg(t,4.1,4.8)}deg)`;
+ const glow=t>4.8?.6+.4*Math.sin((t-4.8)*4):0;
+ sim.style.boxShadow=`0 0 ${t>4.1?46+26*glow:0}px #22c55e`;
+ caption.style.opacity=seg(t,2.6,3.2);}
+const q=new URLSearchParams(location.search).get('t');
+if(q!==null)render(+q);else{let t0=performance.now();(function f(n){render(((n-t0)/1000)%6.28);requestAnimationFrame(f)})(t0)}
+</script></body></html>
