@@ -1,0 +1,201 @@
+{
+  "cenas": [
+    {
+      "cena": 1,
+      "fala": "O dado entra: idade igual a dezoito.",
+      "frame": "piloto-v2/frames/v2-1.png",
+      "audio": "piloto-v2/audio/cena-01.wav",
+      "duracao_audio_s": 3.2,
+      "duracao_cena_s": 3.2
+    },
+    {
+      "cena": 2,
+      "fala": "O programa faz uma pergunta: idade é maior ou igual a dezoito?",
+      "frame": "piloto-v2/frames/v2-2.png",
+      "audio": "piloto-v2/audio/cena-02.wav",
+      "duracao_audio_s": 4.8,
+      "duracao_cena_s": 4.8
+    },
+    {
+      "cena": 3,
+      "fala": "Dois caminhos aparecem. Só um deles executa.",
+      "frame": "piloto-v2/frames/v2-3.png",
+      "audio": "piloto-v2/audio/cena-03.wav",
+      "duracao_audio_s": 4.08,
+      "duracao_cena_s": 4.067
+    },
+    {
+      "cena": 4,
+      "fala": "Dezoito é a fronteira. Maior ou igual inclui o dezoito, então o caminho sim acende.",
+      "frame": "piloto-v2/frames/v2-4.png",
+      "audio": "piloto-v2/audio/cena-04.wav",
+      "duracao_audio_s": 6.68,
+      "duracao_cena_s": 6.667
+    },
+    {
+      "cena": 5,
+      "fala": "No código numerado, leia a pergunta antes de executar.",
+      "frame": "piloto-v2/frames/v2-5.png",
+      "audio": "piloto-v2/audio/cena-05.wav",
+      "duracao_audio_s": 4.12,
+      "duracao_cena_s": 4.12
+    },
+    {
+      "cena": 6,
+      "fala": "No terminal real, o erro aparece, a correção entra, e a saída é maior de idade.",
+      "frame": "piloto-v2/frames/v2-6.png",
+      "audio": "piloto-v2/audio/cena-06.wav",
+      "duracao_audio_s": 5.96,
+      "duracao_cena_s": 5.96
+    }
+  ],
+  "video": "piloto-v2/piloto-frames-v2.mp4",
+  "duracao_s": 28.899,
+  "resolucao": "1920x1080",
+  "loudnorm_alvo": "I=-14 (uma vez)",
+  "loudnorm_medido": "{\n\t\"input_i\" : \"-14.52\",\n\t\"input_tp\" : \"-1.18\",\n\t\"input_lra\" : \"2.40\",\n\t\"input_thresh\" : \"-24.91\",\n\t\"output_i\" : \"-24.00\",\n\t\"output_tp\" : \"-10.61\",\n\t\"output_lra\" : \"2.30\",\n\t\"output_thresh\" : \"-34.42\",\n\t\"normalization_type\" : \"dynamic\",\n\t\"target_offset\" : \"0.00\"\n}\n[out#0/null @ 0x5a224115bd40] video:357KiB audio:10851KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  863 fps=366 q=-0.0 Lsize=N/A time=00:00:28.96 bitrate=N/A speed=12.3x elapsed=0:00:02.35    \n",
+  "evidencia": [
+    {
+      "comando": "tts speak --language pt_BR --format wav --output piloto-v2/audio/cena-01.wav --text-stdin",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/audio/cena-01.wav",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -loop 1 -i piloto-v2/frames/v2-1.png -i piloto-v2/audio/cena-01.wav -t 3.200 -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -shortest piloto-v2/cenas/cena-01.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/cenas/cena-01.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "tts speak --language pt_BR --format wav --output piloto-v2/audio/cena-02.wav --text-stdin",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/audio/cena-02.wav",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -loop 1 -i piloto-v2/frames/v2-2.png -i piloto-v2/audio/cena-02.wav -t 4.800 -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -shortest piloto-v2/cenas/cena-02.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/cenas/cena-02.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "tts speak --language pt_BR --format wav --output piloto-v2/audio/cena-03.wav --text-stdin",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/audio/cena-03.wav",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -loop 1 -i piloto-v2/frames/v2-3.png -i piloto-v2/audio/cena-03.wav -t 4.080 -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -shortest piloto-v2/cenas/cena-03.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/cenas/cena-03.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "tts speak --language pt_BR --format wav --output piloto-v2/audio/cena-04.wav --text-stdin",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/audio/cena-04.wav",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -loop 1 -i piloto-v2/frames/v2-4.png -i piloto-v2/audio/cena-04.wav -t 6.680 -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -shortest piloto-v2/cenas/cena-04.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/cenas/cena-04.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "tts speak --language pt_BR --format wav --output piloto-v2/audio/cena-05.wav --text-stdin",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/audio/cena-05.wav",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -loop 1 -i piloto-v2/frames/v2-5.png -i piloto-v2/audio/cena-05.wav -t 4.120 -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -shortest piloto-v2/cenas/cena-05.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/cenas/cena-05.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "tts speak --language pt_BR --format wav --output piloto-v2/audio/cena-06.wav --text-stdin",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/audio/cena-06.wav",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -loop 1 -i piloto-v2/frames/v2-6.png -i piloto-v2/audio/cena-06.wav -t 5.960 -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -shortest piloto-v2/cenas/cena-06.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/cenas/cena-06.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -f concat -safe 0 -i piloto-v2/concat.txt -c copy piloto-v2/piloto-v2-bruto.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -i piloto-v2/piloto-v2-bruto.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:v copy -c:a aac -ar 48000 piloto-v2/piloto-frames-v2.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -i piloto-v2/piloto-frames-v2.mp4 -af loudnorm=print_format=json -f null -",
+      "exit": 0
+    },
+    {
+      "comando": "ffprobe -v error -show_entries format=duration -of csv=p=0 piloto-v2/piloto-frames-v2.mp4",
+      "exit": 0
+    }
+  ],
+  "hashes": {
+    "audio/cena-01.wav": "a68acf968b0c6c218e112eea7e67d504252cc126c529604562006b19ea4a9fe1",
+    "audio/cena-02.wav": "0fd17254932c3c5ae28552f21d374cdcc7dd8fad3747889fff5ed12b72653470",
+    "audio/cena-03.wav": "2d00669f21754b045d28fabe89f144f80f2f904b7d2cb420589d07378e4ecfa7",
+    "audio/cena-04.wav": "c04332038646f8dec5abb2b5324bb86d124dd8f9fc0734a3d36acc18bdc0f00a",
+    "audio/cena-05.wav": "58f9ac3fe3715260626b990de93bef99300a361a322a00d127b51b6d21e7cef5",
+    "audio/cena-06.wav": "87ae48307a00cea6ae2618435990972cdc767f9a279d9d93656222c77763191b",
+    "cenas/cena-01.mp4": "bf55625cf2034745d383b2ff7c80be4e1c88b58ac5052686b686a23c3f16013b",
+    "cenas/cena-02.mp4": "6e7d88abeb214f79db6657d5a23bda21c3c2fcfc160954545ef49b1f2eca6e4c",
+    "cenas/cena-03.mp4": "74ea4fad21efde7e1996ee19a1e6b85c7d6531b83bf7dabb6b9fdd3f414eddeb",
+    "cenas/cena-04.mp4": "9c7c0fd720ad15543a769c5cbfae56e599e85a3e4ab64c5e8ffaf2b8de3ffd16",
+    "cenas/cena-05.mp4": "78b1ccd47a06bae43a42e18777c43fa9f226581335853f2b96162f49abe746b5",
+    "cenas/cena-06.mp4": "b64a4df3d6b279c43c13f8ad330d758d060866587943ba32a4e7e718e20f689c",
+    "concat.txt": "1f13dd3deeec7c7d81c8e1778e0969ef569d31ff4684bcd7059b321280f4b06c",
+    "frames/v2-1.png": "904dc61b0f4d0ba50c6e97e540f106d7a72c71dfd5bdb1544f9f29cdb9bd0e3f",
+    "frames/v2-2.png": "5075d4c58aaaa34c2005625a8509142d7a38c68453e5c39d8411e2f28f05b65c",
+    "frames/v2-3.png": "9c0e815500fc72913e46c57c967ae0b90b87bd5e2816a2d359f96f5ac2586d0e",
+    "frames/v2-4.png": "68d597c7227f661359d6849d72c2642e62e5e67e27a1d2b08cc065ca050446e5",
+    "frames/v2-5.png": "b9940f00bfee7fe8dbf170427a46f5254c5c533ca5f9e40ec9fd5e6f94817d53",
+    "frames/v2-6.png": "a5a8db489c529921414a03d31ce1ad1778d5bc9655d443e6b40f98d41bdf57a9",
+    "frames-v2.py": "b6d7f4aec4382153b34953faf2c2726593d8f1565bbe5ad6129c9d39c78a4700",
+    "piloto-frames-v2.mp4": "e5b01edf588a2809389904c9218ac13e39ce6c6b2bf7f66a837343e302ddabed",
+    "piloto-v2-bruto.mp4": "99593c87d12c4420d926194a8d02e1962480057ec04cb6292700cc3144f58b02",
+    "piloto_v2.py": "1c9b3e685713c8d97937c190aefb6b3d956238719b3791547bf625deb0b9c27d"
+  },
+  "lacunas": [
+    "voz: motor atual do projeto via tts (default), sem edge-tts",
+    "frames v2 em PNG via Pillow (folha aprovada), nao SVG",
+    "terminal frame estatico da folha v2, sem cast novo"
+  ]
+}

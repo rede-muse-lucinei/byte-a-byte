@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Byte a Byte — Layout C: código + terminal</title>
+<style>html,body{margin:0;background:#020617}#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Arial,sans-serif;color:#e2e8f0;background:#020617}
+.panel{position:absolute;border:2px solid #1e293b;border-radius:24px;background:#0f172a}
+.head{padding:22px 30px;font-size:27px;font-weight:800;letter-spacing:2px;color:#94a3b8;border-bottom:2px solid #1e293b}
+#code{left:56px;top:56px;width:1040px;height:968px}
+#code pre{margin:0;padding:44px 20px;font:44px/1.65 Consolas,monospace}
+.ln{color:#475569;display:inline-block;width:84px;text-align:right;margin-right:34px}
+.kw{color:#c084fc}.num{color:#fbbf24}.str{color:#4ade80}.fn{color:#60a5fa}
+#line-if{display:block;border-radius:14px}
+#diag{left:1140px;top:56px;width:724px;height:470px;text-align:center}
+#diag .flow{font-size:64px;font-weight:900;margin-top:54px}
+#diag .sub{font-size:30px;color:#94a3b8;margin-top:18px}
+.pill{display:inline-block;padding:18px 42px;border-radius:999px;font-size:44px;font-weight:900;margin:34px 12px 0}
+#sim{background:#14532d;border:4px solid #22c55e}#nao{background:#1e293b;border:4px dashed #64748b;color:#94a3b8}
+#term{left:1140px;top:562px;width:724px;height:462px;background:#000}
+#term pre{margin:0;padding:38px;font:40px/1.6 Consolas,monospace;color:#4ade80}
+#cursor{display:inline-block;width:22px;height:42px;background:#4ade80;vertical-align:-6px}</style></head>
+<body><div id="stage">
+<div class="panel" id="code"><div class="head">● ● ●&nbsp;&nbsp;decisao.py</div><pre><span class="ln">1</span>idade = <span class="num">18</span>
+<span id="line-if"><span class="ln">2</span><span class="kw">if</span> idade &gt;= <span class="num">18</span>:</span><span class="ln">3</span>    <span class="fn">print</span>(<span class="str">"maior de idade"</span>)
+<span class="ln">4</span><span class="kw">else</span>:
+<span class="ln">5</span>    <span class="fn">print</span>(<span class="str">"menor de idade"</span>)</pre></div>
+<div class="panel" id="diag"><div class="head">O QUE O PROGRAMA DECIDE</div>
+<div class="flow">18&nbsp;→&nbsp;≥ 18?</div><div class="sub">maior ou igual inclui o dezoito</div>
+<div><span class="pill" id="sim">SIM</span><span class="pill" id="nao">NÃO</span></div></div>
+<div class="panel" id="term"><div class="head">TERMINAL</div><pre>$ python decisao.py
+<span id="out"></span><span id="cursor"></span></pre></div>
+</div>
+<script>
+const clamp=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>{x=clamp((t-a)/(b-a));return 1-(1-x)**3};
+const OUT='maior de idade';
+function render(t){
+ code.style.opacity=seg(t,.1,.6);
+ const hi=seg(t,1.2,1.8);
+ document.getElementById('line-if').style.background=`rgba(245,158,11,${.28*hi})`;
+ diag.style.opacity=seg(t,2.6,3.2);
+ nao.style.opacity=.35+.25*seg(t,3.2,3.9);
+ const glow=t>4.1?.65+.35*Math.sin((t-4.8)*4):0;
+ sim.style.boxShadow=`0 0 ${t>4.1?34+20*glow:0}px #22c55e`;
+ term.style.opacity=seg(t,3.4,4.0);
+ out.textContent=OUT.slice(0,Math.floor(OUT.length*seg(t,4.1,5.2)));
+ cursor.style.opacity=(Math.floor(t*2)%2)?1:.15;}
+const q=new URLSearchParams(location.search).get('t');
+if(q!==null)render(+q);else{let t0=performance.now();(function f(n){render(((n-t0)/1000)%6.28);requestAnimationFrame(f)})(t0)}
+</script></body></html>

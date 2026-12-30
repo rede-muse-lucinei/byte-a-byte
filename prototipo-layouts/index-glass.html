@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Byte a Byte — cena Mira glass (protótipo)</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+body{width:1920px;height:1080px;color:#eef2ff;overflow:hidden;position:relative;
+background:
+ radial-gradient(900px 620px at 16% 30%,rgba(59,130,246,.34),transparent 62%),
+ radial-gradient(820px 600px at 50% 22%,rgba(245,158,11,.24),transparent 62%),
+ radial-gradient(760px 640px at 86% 36%,rgba(34,197,94,.26),transparent 62%),
+ radial-gradient(1100px 800px at 50% 115%,rgba(99,102,241,.28),transparent 65%),
+ linear-gradient(160deg,#04060f 0%,#070b1a 48%,#0a0f24 100%)}
+body::before{content:"";position:absolute;inset:0;
+background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+background-size:64px 64px;mask-image:radial-gradient(1200px 760px at 50% 45%,#000 30%,transparent 92%)}
+.zone{position:absolute;border:1px solid rgba(255,255,255,.20);border-radius:32px;
+background:linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 55%,rgba(255,255,255,.06));
+backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+box-shadow:0 28px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06)}
+.zone h2{position:absolute;top:24px;left:32px;font-size:26px;letter-spacing:4px;color:rgba(199,214,255,.88);font-weight:700}
+#z-dado{left:70px;top:90px;width:430px;height:900px}#z-pergunta{left:560px;top:90px;width:760px;height:900px}#z-caminhos{left:1380px;top:90px;width:470px;height:900px}
+.node{position:absolute;text-align:center;opacity:0;transform:translateY(36px) scale(.94);z-index:3}
+.icon{width:190px;height:190px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:800;
+border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+box-shadow:0 20px 46px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -18px 34px rgba(0,0,0,.22)}
+.label{margin-top:22px;font-size:40px;font-weight:750;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.sub{font-size:28px;color:rgba(190,205,240,.92);margin-top:8px}
+#dado{left:120px;top:330px;width:330px}#dado .icon{background:linear-gradient(150deg,rgba(96,165,250,.42),rgba(37,99,235,.16));color:#dbeafe;box-shadow:0 0 54px rgba(59,130,246,.34),0 20px 46px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.48)}
+#pergunta{left:700px;top:300px;width:480px}#pergunta .icon{background:linear-gradient(150deg,rgba(251,191,36,.40),rgba(217,119,6,.15));color:#fef3c7;font-family:ui-monospace,monospace;font-size:64px;box-shadow:0 0 54px rgba(245,158,11,.32),0 20px 46px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.48)}
+.caminho{left:1445px;width:340px}#sim{top:210px}#nao{top:590px}
+#sim .icon{background:linear-gradient(150deg,rgba(74,222,128,.44),rgba(22,163,74,.16));color:#dcfce7;width:160px;height:160px;font-size:64px}
+#nao .icon{background:linear-gradient(150deg,rgba(251,113,133,.30),rgba(190,24,93,.12));color:#ffe4e6;width:160px;height:160px;font-size:64px}
+.badge{position:absolute;width:64px;height:64px;border-radius:50%;z-index:5;opacity:0;
+background:linear-gradient(150deg,rgba(253,224,71,.92),rgba(245,158,11,.82));color:#201503;font-size:34px;font-weight:900;
+display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.55);
+box-shadow:0 0 30px rgba(245,158,11,.48),inset 0 1px 0 rgba(255,255,255,.65)}
+#b1{left:500px;top:400px}#b2{left:1180px;top:400px}#b3{left:1320px;top:270px}
+svg{position:absolute;inset:0;width:1920px;height:1080px;z-index:2}
+path{fill:none;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 10px currentColor)}
+#p1{stroke:#60a5fa;color:#60a5fa}#p2{stroke:#fbbf24;color:#fbbf24}#p-sim{stroke:#4ade80;color:#4ade80}
+#p-nao{stroke:#fb7185;color:#fb7185;stroke-dasharray:14 16;opacity:.35}
+#titulo{position:absolute;left:70px;top:28px;font-size:34px;font-weight:800;letter-spacing:2px;z-index:4;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+#titulo span{color:#fbbf24}
+</style></head><body>
+<div id="titulo">BYTE A BYTE <span>· se isso, então aquilo</span></div>
+<div class="zone" id="z-dado"><h2>1 · DADO</h2></div>
+<div class="zone" id="z-pergunta"><h2>2 · PERGUNTA</h2></div>
+<div class="zone" id="z-caminhos"><h2>3 · CAMINHOS</h2></div>
+<svg>
+<path id="p1" d="M455 430 C 540 430, 610 430, 695 430"/>
+<path id="p2" d="M1185 430 C 1280 430, 1330 350, 1440 300"/>
+<path id="p-sim" d="M1185 430 C 1280 430, 1330 350, 1440 300"/>
+<path id="p-nao" d="M1185 470 C 1280 540, 1330 620, 1440 680"/>
+</svg>
+<div class="node" id="dado"><div class="icon">18</div><div class="label">idade = 18</div><div class="sub">o dado entra</div></div>
+<div class="node" id="pergunta"><div class="icon">&gt;=</div><div class="label">idade &gt;= 18 ?</div><div class="sub">maior ou igual inclui o 18</div></div>
+<div class="node caminho" id="sim"><div class="icon">✓</div><div class="label">SIM</div><div class="sub">maior de idade</div></div>
+<div class="node caminho" id="nao"><div class="icon">✕</div><div class="label">NÃO</div><div class="sub">menor de idade</div></div>
+<div class="badge" id="b1">1</div><div class="badge" id="b2">2</div><div class="badge" id="b3">3</div>
+<script>
+// Mesma timeline determinística do protótipo anterior: estado é função pura de t.
+// Sem t na URL, toca em tempo real; com ?t=, congela no instante.
+const DUR=6.28;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+function show(id,t,a,b,extra=""){const e=document.getElementById(id),k=seg(t,a,b);
+  e.style.opacity=k;e.style.transform=`translateY(${36*(1-k)}px) scale(${.94+.06*k}) ${extra}`;}
+function drawPath(id,t,a,b){const p=document.getElementById(id),L=p.getTotalLength(),k=seg(t,a,b);
+  p.style.strokeDasharray=id==="p-nao"?"14 16":L;p.style.strokeDashoffset=id==="p-nao"?0:L*(1-k);
+  if(id==="p-nao")p.style.opacity=.35*k;}
+function render(t){
+  show("dado",t,0.10,0.70);
+  drawPath("p1",t,0.70,1.20);
+  document.getElementById("b1").style.opacity=seg(t,0.70,0.95);
+  show("pergunta",t,1.20,1.90);
+  document.getElementById("b2").style.opacity=seg(t,1.90,2.15);
+  show("sim",t,2.60,3.20); show("nao",t,2.60,3.20);
+  drawPath("p-nao",t,3.20,3.90);
+  drawPath("p-sim",t,4.10,4.80);
+  document.getElementById("b3").style.opacity=seg(t,4.10,4.35);
+  const pulse=t>4.8?1+0.035*Math.sin((t-4.8)*Math.PI*2/1.2):1;
+  const sim=document.getElementById("sim");
+  sim.style.transform=`scale(${pulse})`;
+  sim.style.filter=t>4.8?`drop-shadow(0 0 ${34+18*Math.sin((t-4.8)*Math.PI*2/1.2)}px rgba(74,222,128,.75))`:"";
+  document.getElementById("nao").style.opacity=seg(t,2.60,3.20)*(t>4.1?0.38:1);
+}
+const q=new URLSearchParams(location.search).get("t");
+if(q!==null){render(parseFloat(q));}
+else{const t0=performance.now();(function loop(){const t=((performance.now()-t0)/1000)%(DUR+1.5);render(Math.min(t,DUR));requestAnimationFrame(loop);})();}
+</script></body></html>

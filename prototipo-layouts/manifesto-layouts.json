@@ -1,0 +1,66 @@
+{
+  "cena": "Ep.4 fronteira idade>=18 (1 cena) — 3 layouts além do glass aprovado",
+  "fala": "Dezoito é a fronteira. Maior ou igual inclui o dezoito, então o caminho sim acende.",
+  "audio": "audio.wav reaproveitado (mesma fala/timeline do glass)",
+  "duracao_video_s": 6.3,
+  "fps": 30,
+  "resolucao": "1920x1080",
+  "frames_por_layout": 188,
+  "loudnorm_alvo": "I=-14 uma vez (medido input_i -22.85 no glass)",
+  "timeline_elementos_s": {
+    "dado": 0.1,
+    "fluxo1": 0.7,
+    "pergunta": 1.2,
+    "caminhos": 2.6,
+    "caminho_nao_tracejado": 3.2,
+    "sim_acende": 4.1,
+    "loop_pulso": 4.8
+  },
+  "layouts": {
+    "A": "zonas quadro inteiro estilo Zach: DADO/PERGUNTA/CAMINHOS edge-to-edge, nós grandes, fluxo numerado âmbar, barra de progresso",
+    "B": "metáfora cotidiana: pessoa-token 18 anda até a catraca, placa idade>=18, braço abre e ela entra na porta SIM; NÃO apagada",
+    "C": "split código+terminal: editor numerado com linha do if destacada, diagrama lateral SIM/NÃO, terminal digitando a saída real"
+  },
+  "arquivos": {
+    "layout-a-zonas.html": "6af307f013386fc0871fb53eebde6175cd85f3210ec52b44e2756525f4ca0835",
+    "layout-a-zonas.mp4": "100d28a03b0bd198440f17ccdfd13adb93b9ca142fcd0de5915cd1a74508c0e2",
+    "layout-b-catraca.html": "4710f8ff328cefdaf9aa7659142c6b9255ba6379922f64454d06cbdc1c41e510",
+    "layout-b-catraca.mp4": "20b80f2534c1b5265c5563015f801499c4f7d6d7497e6e0267bb4a54541c207b",
+    "layout-c-codigo-terminal.html": "677a8493947496bbf5943ffd5e208c79b66d8406c7e9bf6d526d566935ae0ce0",
+    "layout-c-codigo-terminal.mp4": "e6a1b6372df466d075115a6ac1f43c80edb17d1e19aa10ff599174329bbb7f8c",
+    "folha-layouts.png": "67cac641e74c7d29103161b8fa03c372c7764ae701b212535ca657c179e7e4a9",
+    "render_layouts.py": "a2069ef3dd65b5802338c130e5538c3b41ba7483e7b705b942127814bab62cbd"
+  },
+  "evidencia": [
+    {
+      "comando": "ffmpeg -y -framerate 30 -i prototipo-layouts/frames-a-zonas/f-%04d.png -i prototipo-layouts/audio.wav -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -shortest prototipo-layouts/bruto-a-zonas.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -i prototipo-layouts/bruto-a-zonas.mp4 -af loudnorm=I=-14:TP=-1:LRA=11:measured_I=-22.85:measured_TP=-8.78:measured_LRA=3.70:measured_thresh=-32.99:offset=1.08:linear=true -c:v copy -c:a aac prototipo-layouts/layout-a-zonas.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -framerate 30 -i prototipo-layouts/frames-b-catraca/f-%04d.png -i prototipo-layouts/audio.wav -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -shortest prototipo-layouts/bruto-b-catraca.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -i prototipo-layouts/bruto-b-catraca.mp4 -af loudnorm=I=-14:TP=-1:LRA=11:measured_I=-22.85:measured_TP=-8.78:measured_LRA=3.70:measured_thresh=-32.99:offset=1.08:linear=true -c:v copy -c:a aac prototipo-layouts/layout-b-catraca.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -framerate 30 -i prototipo-layouts/frames-c-codigo-terminal/f-%04d.png -i prototipo-layouts/audio.wav -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -shortest prototipo-layouts/bruto-c-codigo-terminal.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -i prototipo-layouts/bruto-c-codigo-terminal.mp4 -af loudnorm=I=-14:TP=-1:LRA=11:measured_I=-22.85:measured_TP=-8.78:measured_LRA=3.70:measured_thresh=-32.99:offset=1.08:linear=true -c:v copy -c:a aac prototipo-layouts/layout-c-codigo-terminal.mp4",
+      "exit": 0
+    }
+  ],
+  "lacunas": [
+    "Chrome headless bloqueado nesta VM: MP4 renderizado frame a frame via Pillow espelhando os HTML; divergência possível de fonte/efeitos",
+    "Sincronia elemento/fala por construção determinística, sem alinhamento forçado palavra a palavra",
+    "Terminal do layout C é representação desenhada da saída, não cast/gravação real DEBXP",
+    "Nenhum código/template do Mira usado, só o método; licença deles segue em conflito (PolyForm Noncommercial vs MIT na doc)"
+  ]
+}

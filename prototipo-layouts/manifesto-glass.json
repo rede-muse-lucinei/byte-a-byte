@@ -1,0 +1,67 @@
+{
+  "cena": "Ep.4 fronteira idade>=18 (1 cena)",
+  "fala": "Dezoito é a fronteira. Maior ou igual inclui o dezoito, então o caminho sim acende.",
+  "metodo": "HTML autossuficiente (index.html, estado função pura de t, jogável no navegador); MP4 renderizado frame a frame da mesma timeline via Pillow — Chrome headless bloqueado no ambiente (Hatch WebGL domain policy), sem código/templates do Mira",
+  "timeline_elementos_s": {
+    "dado": 0.1,
+    "fluxo1": 0.7,
+    "pergunta": 1.2,
+    "caminhos": 2.6,
+    "caminho_nao_tracejado": 3.2,
+    "sim_acende": 4.1,
+    "loop_pulso": 4.8
+  },
+  "sincronia": "elementos entram nos tempos da timeline por construção determinística (frame = t*30); delta elemento/fala não medido por alinhamento forçado",
+  "duracao_audio_s": 6.28,
+  "duracao_video_s": 6.3,
+  "frames": 188,
+  "fps": 30,
+  "resolucao": "1920x1080",
+  "loudnorm_alvo": "I=-14 uma vez",
+  "loudnorm_medido_input_i": "-22.85",
+  "arquivos": {
+    "index.html": "679eb4bbbf5b9fea92a7f9c8f14d0d0ccfea072d91f4810ecb48e10de6cab51c",
+    "audio.wav": "4d53f4eceb2a0e44fdbd839231cc35867171295d871df662b9a7b1efa47da92c",
+    "prototipo-mira.mp4": "d6ac795a2e4bc4cb498949adec684cd134c3d002018f9fb2807737240a0d1f69",
+    "index-glass.html": "cd62866f8963d1c097079b9f96407a4b845e3bf2b4979c04d4285a113381a60f",
+    "prototipo-mira-glass.mp4": "3bca356071563e84a65be0493691148177059ae2bbb0fd95b7a867c26dff10cd",
+    "render_glass.py": "fb8303b7996f1cdaa8328af3154c80f5f0f49e6d0ebcbdfa4cccf8f7261b73e5"
+  },
+  "evidencia": [
+    {
+      "comando": "ffmpeg -y -framerate 30 -i prototipo-layouts/frames/f-%04d.png -i prototipo-layouts/audio.wav -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -shortest prototipo-layouts/bruto.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -i prototipo-layouts/bruto.mp4 -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null -",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -i prototipo-layouts/bruto.mp4 -af loudnorm=I=-14:TP=-1:LRA=11:measured_I=-22.85:measured_TP=-8.78:measured_LRA=3.70:measured_thresh=-32.99:offset=1.08:linear=true -c:v copy -c:a aac prototipo-layouts/prototipo-mira.mp4",
+      "exit": 0
+    }
+  ],
+  "template": "escuro glassmorphism estilo Mira original (método adaptado, sem código/templates do Mira): fundo escuro profundo com orbes de cor, cards translúcidos com blur simulado e borda luminosa, glow no caminho ativo; anterior preservado em index.html/prototipo-mira.mp4",
+  "metodo_glass": "index-glass.html autossuficiente (backdrop-filter real no navegador, estado função pura de t, mesma timeline/fala/áudio reaproveitado audio.wav); MP4 renderizado frame a frame via Pillow com glass simulado — Chrome headless bloqueado no ambiente (Hatch WebGL domain policy)",
+  "duracao_video_glass_s": 6.3,
+  "loudnorm_medido_input_i_glass": "-22.85",
+  "evidencia_glass": [
+    {
+      "comando": "ffmpeg -y -framerate 30 -i prototipo-layouts/frames-glass/f-%04d.png -i prototipo-layouts/audio.wav -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -shortest prototipo-layouts/bruto-glass.mp4",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -i prototipo-layouts/bruto-glass.mp4 -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null -",
+      "exit": 0
+    },
+    {
+      "comando": "ffmpeg -y -i prototipo-layouts/bruto-glass.mp4 -af loudnorm=I=-14:TP=-1:LRA=11:measured_I=-22.85:measured_TP=-8.78:measured_LRA=3.70:measured_thresh=-32.99:offset=1.08:linear=true -c:v copy -c:a aac prototipo-layouts/prototipo-mira-glass.mp4",
+      "exit": 0
+    }
+  ],
+  "lacunas": [
+    "Chrome headless bloqueado nesta VM: backdrop-filter/blur real do HTML não renderizado no MP4; Pillow simula translucidez/glow, divergência possível de fonte e glass",
+    "Sincronia elemento/fala por construção determinística, sem alinhamento forçado palavra a palavra",
+    "Nenhum código/template do Mira usado, só o método; licença deles segue em conflito (PolyForm Noncommercial vs MIT na doc)"
+  ]
+}
